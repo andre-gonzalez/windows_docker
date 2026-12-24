@@ -9,6 +9,8 @@ services:
       USERNAME: "frank"
     devices:
       - /dev/kvm
+      # For the NAT network of the VM. A rootless container cannot make this device.
+      - /dev/net/tun
     cap_add:
       - NET_ADMIN
     # Bound to localhost: Docker publishes ports past the host firewall, so
